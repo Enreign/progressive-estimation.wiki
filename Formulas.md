@@ -1,0 +1,113 @@
+# Formulas
+
+The complete formula reference. See [formulas.md](https://github.com/Enreign/progressive-estimation/blob/main/references/formulas.md) in the repo for the canonical source of truth.
+
+## Inputs
+
+| Input | Type | Default | Range |
+|-------|------|---------|-------|
+| complexity | S/M/L/XL | M | — |
+| task_type | coding/bug-fix/investigation/infrastructure/data-migration/testing/design | coding | — |
+| num_humans | integer | 1 | 1-20 |
+| num_agents | integer | 1 | 1-10 |
+| maturity | exploratory/partial/mostly-automated | partial | — |
+| risk_coefficient | float | 1.3 | 1.0-2.5 |
+| integration_overhead | float | 0.15 | 0.05-0.30 |
+| domain_familiarity | float | 1.0 | 0.8-1.5 |
+| human_fix_ratio | float | 0.20 | 0.05-0.50 |
+| review_depth | light/standard/deep | standard | — |
+| confidence_level | 50/80/90 | 80 | — |
+| definition_phase | concept/requirements/design/ready | ready | — |
+| org_size | solo-startup/growth/enterprise | solo-startup | — |
+
+## Lookup Tables
+
+### Base Rounds
+
+```
+S:  3-8     M:  8-20     L:  20-50     XL: 50-120
+```
+
+### Minutes per Round
+
+```
+Exploratory: 3-5    Partial: 2-3    Mostly-automated: 1-2
+```
+
+### Task Type Multiplier
+
+```
+coding: 1.0    bug-fix: 1.2    investigation: 0.5    design: 1.2
+testing: 1.3   infrastructure: 1.5   data-migration: 2.0
+```
+
+### Agent Effectiveness
+
+```
+S: 0.9    M: 0.7    L: 0.5    XL: 0.3
+```
+
+### Review Minutes (by depth × complexity)
+
+```
+         S     M     L     XL
+light:   15    30    60    120
+standard:30    60    120   240
+deep:    60    120   240   480
+```
+
+### Planning Minutes
+
+```
+S: 15-30    M: 30-60    L: 60-180    XL: 120-480
+```
+
+### Confidence Multiplier
+
+```
+50%: 1.0    80%: 1.4    90%: 1.8
+```
+
+### Cone of Uncertainty Spread
+
+```
+concept: 2.0    requirements: 1.5    design: 1.2    ready: 1.0
+```
+
+### Org Overhead
+
+```
+solo-startup: 1.0    growth: 1.15    enterprise: 1.3
+```
+
+## Output JSON Schema
+
+```json
+{
+  "title": "string",
+  "complexity": "S | M | L | XL",
+  "task_type": "string",
+  "agent_rounds": { "min": 0, "max": 0 },
+  "agent_time_minutes": { "min": 0, "max": 0 },
+  "agent_effectiveness": 0.0,
+  "human_review_minutes": 0,
+  "human_planning_minutes": { "min": 0, "max": 0 },
+  "human_fix_minutes": { "min": 0, "max": 0 },
+  "integration_minutes": { "min": 0, "max": 0 },
+  "task_type_multiplier": 0.0,
+  "org_overhead": 0.0,
+  "confidence_level": 80,
+  "confidence_multiplier": 0.0,
+  "total_minutes": { "min": 0, "max": 0 },
+  "total_hours": { "min": 0.0, "max": 0.0 },
+  "pert_expected_minutes": 0.0,
+  "pert_sd_minutes": 0.0,
+  "committed_hours": { "min": 0.0, "max": 0.0 },
+  "risk_level": "low | medium | high",
+  "risk_notes": "string",
+  "warnings": ["string"],
+  "team": { "humans": 0, "agents": 0 }
+}
+```
+
+For the full formula steps (14 steps), see the [canonical formulas.md](https://github.com/Enreign/progressive-estimation/blob/main/references/formulas.md).
