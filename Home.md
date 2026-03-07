@@ -1,5 +1,3 @@
-# Progressive Estimation Wiki
-
 **An AI skill for estimating AI-assisted and hybrid human+agent development work.**
 
 > **Early development.** Formulas, multipliers, and default values are being actively calibrated and may change between versions.

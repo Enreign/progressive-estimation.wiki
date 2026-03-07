@@ -1,5 +1,3 @@
-# Questionnaire
-
 Every question feeds a specific formula variable. The skill asks only what's needed for the chosen path.
 
 ## Quick Path (4 Questions)

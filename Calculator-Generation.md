@@ -1,5 +1,3 @@
-# Calculator Generation
-
 Don't want to depend on an LLM for arithmetic? Generate a standalone, deterministic calculator.
 
 ## How It Works

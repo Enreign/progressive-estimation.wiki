@@ -1,5 +1,3 @@
-# Task Types
-
 Different kinds of work have different lifecycle overhead beyond pure coding. The task type multiplier accounts for planning, environment setup, deployment, coordination, and non-coding effort.
 
 ## Multiplier Table

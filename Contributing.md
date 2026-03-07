@@ -1,5 +1,3 @@
-# Contributing
-
 Contributions welcome! Here's how to help.
 
 ## Key Areas

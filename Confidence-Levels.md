@@ -1,5 +1,3 @@
-# Confidence Levels
-
 ## Expected vs Committed
 
 Every estimate produces two numbers:

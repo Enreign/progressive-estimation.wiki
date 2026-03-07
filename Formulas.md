@@ -1,5 +1,3 @@
-# Formulas
-
 The complete formula reference. See [formulas.md](https://github.com/Enreign/progressive-estimation/blob/main/references/formulas.md) in the repo for the canonical source of truth.
 
 ## Inputs

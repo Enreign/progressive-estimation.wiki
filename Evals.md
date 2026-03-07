@@ -1,5 +1,3 @@
-# Evals
-
 The skill includes evaluation prompts per the [Claude Skills 2.0](https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills) framework.
 
 ## Why Evals Matter

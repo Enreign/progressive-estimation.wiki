@@ -1,5 +1,3 @@
-# Installation
-
 Progressive Estimation works with any AI coding client that supports custom instructions.
 
 ## Client Support Matrix

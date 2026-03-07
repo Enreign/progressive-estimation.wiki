@@ -1,5 +1,3 @@
-# PRED(25)
-
 ## What It Is
 
 **PRED(25)** is the percentage of estimates where the actual effort falls within 25% of the PERT expected value.

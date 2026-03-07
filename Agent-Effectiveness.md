@@ -1,5 +1,3 @@
-# Agent Effectiveness
-
 ## The Core Insight
 
 AI coding agents are not equally effective across all task sizes. Based on [METR research](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/):

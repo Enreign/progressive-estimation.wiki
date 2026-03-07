@@ -1,5 +1,3 @@
-# Tracker Integration
-
 Estimates output in formats ready for 6 issue trackers, in two modes.
 
 ## Output Modes

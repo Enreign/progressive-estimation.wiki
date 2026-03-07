@@ -1,5 +1,3 @@
-# Calibration
-
 Estimates improve with feedback. Calibration is the process of comparing estimates to actuals and adjusting your defaults.
 
 Research shows calibration feedback improves estimation accuracy from **64% to 81%** ([Jorgensen & Grimstad, 2004](https://www.sciencedirect.com/science/article/abs/pii/S0164121202001565)).

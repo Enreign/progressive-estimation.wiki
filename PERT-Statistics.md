@@ -1,5 +1,3 @@
-# PERT Statistics
-
 ## What Is PERT?
 
 PERT (Program Evaluation and Review Technique) is a three-point estimation method that produces a weighted expected value and standard deviation from optimistic, most likely, and pessimistic estimates.

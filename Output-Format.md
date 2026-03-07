@@ -1,5 +1,3 @@
-# Output Format
-
 Every estimate follows a strict ordering: summary first, details on demand.
 
 ## Output Order

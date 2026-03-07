@@ -1,5 +1,3 @@
-# How It Works
-
 ## The Computation Pipeline
 
 Every estimate follows this pipeline:

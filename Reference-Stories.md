@@ -1,5 +1,3 @@
-# Reference Stories
-
 ## What They Are
 
 Reference stories are concrete, completed examples at each complexity level per task type. They serve as calibration anchors — when estimating a new task, compare it against the reference story for that size/type.

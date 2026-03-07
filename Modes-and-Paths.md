@@ -1,5 +1,3 @@
-# Modes and Paths
-
 The skill uses progressive disclosure — it asks only what it needs.
 
 ## Two Speed Modes

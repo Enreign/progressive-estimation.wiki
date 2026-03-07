@@ -1,5 +1,3 @@
-# Research
-
 The estimation model is informed by academic research and industry studies.
 
 ## Agent Effectiveness

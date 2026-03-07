@@ -1,5 +1,3 @@
-# Anti-Patterns
-
 Common estimation mistakes and how the skill guards against them.
 
 ## The Seven Deadly Estimation Sins

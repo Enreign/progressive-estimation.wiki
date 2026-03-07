@@ -1,5 +1,3 @@
-# Cone of Uncertainty
-
 ## What It Is
 
 The Cone of Uncertainty describes how estimate accuracy improves as a project progresses. At the start, estimates can be off by 4× in either direction. As decisions are made, the range narrows.

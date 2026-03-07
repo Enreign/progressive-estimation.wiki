@@ -1,5 +1,3 @@
-# Quick Start
-
 Get your first estimate in 2 minutes.
 
 ## Single Task
