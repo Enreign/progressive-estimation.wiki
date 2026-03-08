@@ -35,7 +35,7 @@ Exploratory: 3-5    Partial: 2-3    Mostly-automated: 1-2
 ### Task Type Multiplier
 
 ```
-coding: 1.0    bug-fix: 1.2    investigation: 0.5    design: 1.2
+coding: 1.0    bug-fix: 1.3    investigation: 0.5    design: 1.2
 testing: 1.3   infrastructure: 1.5   data-migration: 2.0
 ```
 

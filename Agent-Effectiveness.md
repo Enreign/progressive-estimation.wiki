@@ -1,10 +1,16 @@
 ## The Core Insight
 
-AI coding agents are not equally effective across all task sizes. Based on [METR research](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/):
+AI coding agents are not equally effective across all task sizes. Based on [METR time horizon research](https://metr.org/time-horizons/) (R²=0.83, ~230 tasks):
 
 - Agents achieve **~100% success** on tasks taking humans <4 minutes
 - Success drops to **<10%** on tasks taking humans >4 hours
-- The agent capability "time horizon" doubles every ~7 months
+- The agent capability "time horizon" doubles every ~7 months (accelerated to ~4 months in 2024-2025)
+
+## Effectiveness vs. Autonomous Completion
+
+Our effectiveness values measure **work acceleration** — how much the agent speeds up the overall task — not **autonomous completion rate**. METR's autonomous success rates are lower (M≈0.4-0.6, L≈0.1-0.3, XL≈0.02-0.10 for frontier models as of early 2026), but agents that fail to complete autonomously still produce useful partial output. Our values reflect this partial-credit reality.
+
+This is supported by [PairCoder's data](https://paircoder.ai/blog/estimation-reality/) (400+ tasks): agent execution time is 5-15 minutes regardless of task size, but human review/correction scales with complexity. The agent always contributes — the question is how much human intervention is needed.
 
 ## Effectiveness by Task Size
 
@@ -48,6 +54,16 @@ This doesn't mean agents aren't useful. It means:
 2. **Break large tasks into smaller ones.** Each S/M subtask gets high agent effectiveness.
 3. **Agent effectiveness improves over time.** As models improve, these ratios should be recalibrated. See [[Calibration]].
 
+## Compounding Error
+
+A key reason effectiveness drops non-linearly with task size is compounding per-step error:
+- 90% per-step accuracy across 10 steps = 35% end-to-end success
+- 95% per-step across 5 steps = 77% success
+
+Larger tasks have more steps where errors compound. This is why breaking XL tasks into S/M subtasks is so effective — each subtask gets high per-step accuracy. See [O'Reilly](https://www.oreilly.com/radar/the-hidden-cost-of-agentic-failure/) and [Prodigal](https://www.prodigaltech.com/blog/why-most-ai-agents-fail-in-production).
+
 ## Future-Proofing
 
-The METR time horizon analysis shows agent capabilities doubling every ~7 months. These effectiveness values will need periodic recalibration as models improve. Track your team's actual agent effectiveness per size in the [[Calibration]] feedback loop.
+The METR time horizon analysis shows agent capabilities doubling every ~7 months (accelerated to ~4 months recently). Specific model time horizons at 50% success: Claude Opus 4.6 ~14.5 hrs, Claude Opus 4.5 ~4h49m, GPT-5 ~2h17m.
+
+These effectiveness values will need periodic recalibration as models improve. Track your team's actual agent effectiveness per size in the [[Calibration]] feedback loop.
