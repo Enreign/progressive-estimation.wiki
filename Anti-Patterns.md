@@ -68,7 +68,7 @@ Common estimation mistakes and how the skill guards against them.
 
 **Why it's harmful:** XL tasks have the widest uncertainty ranges and lowest agent effectiveness (30%). A single estimate for 2-6 weeks of work is barely more useful than a guess.
 
-**The guard:** The skill triggers a warning: "Consider breaking this into smaller tasks for more accurate estimation." Agent effectiveness at XL (0.3) automatically inflates human time, making the cost of not decomposing visible.
+**The guard:** The skill triggers a warning: "XL estimates are directional only — the round-based model cannot capture emergent complexity at this scale. Break into L or smaller tasks before committing to deadlines." Agent effectiveness at XL (0.3) automatically inflates human time, making the cost of not decomposing visible. XL numbers should be treated as rough sizing, not commitments.
 
 ---
 
