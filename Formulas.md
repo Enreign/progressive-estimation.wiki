@@ -78,6 +78,17 @@ concept: 2.0    requirements: 1.5    design: 1.2    ready: 1.0
 solo-startup: 1.0    growth: 1.15    enterprise: 1.3
 ```
 
+### Story Points (Mode-Aware)
+
+```
+S: 1-2 pts    M: 3-5 pts    L: 8-13 pts    XL: 20-40 pts
+```
+
+Usage depends on [[Cooperation Modes|cooperation mode]]:
+- **Human-only**: Points for sizing AND velocity
+- **Hybrid**: Points for sizing only; hours for velocity and planning
+- **Agent-first**: Points optional; plan by human review hours
+
 ## Output JSON Schema
 
 ```json

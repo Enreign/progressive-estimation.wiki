@@ -10,6 +10,7 @@
 - [[Installation]] — Setup for Claude Code, Cursor, Copilot, Windsurf, Cline, Aider, and more
 - [[Quick Start]] — Your first estimate in 2 minutes
 - [[Modes and Paths]] — Quick vs Detailed, Single vs Batch
+- [[Cooperation Modes]] — Human-only, Hybrid, or Agent-first
 
 ### Core Concepts
 - [[How It Works]] — The computation pipeline explained
@@ -18,6 +19,7 @@
 - [[Confidence Levels]] — Expected vs Committed estimates
 - [[Cone of Uncertainty]] — How estimate ranges narrow over time
 - [[PERT Statistics]] — Three-point estimation and confidence bands
+- [[Small Council]] — Subagent validation for M+ tasks
 
 ### Reference
 - [[Formulas]] — Complete arithmetic, lookup tables, and JSON schema
@@ -30,6 +32,7 @@
 - [[PRED 25]] — The primary accuracy metric
 - [[Reference Stories]] — Anchoring estimates with real examples
 - [[Anti-Patterns]] — Common estimation mistakes and how to avoid them
+- [[Sprint Velocity]] — Mode-aware velocity tracking
 
 ### For Contributors
 - [[Evals]] — Testing the skill with the Claude Skills 2.0 framework

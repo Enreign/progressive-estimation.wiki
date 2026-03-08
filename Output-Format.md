@@ -10,6 +10,16 @@ Every estimate follows a strict ordering: summary first, details on demand.
 6. **Tracker-formatted block** — if tracker specified
 7. **Subtasks** — if applicable
 
+## Cooperation Mode Adaptation
+
+Output format adapts to the detected [[Cooperation Modes|mode]]:
+
+| Mode | Summary Format | Points in Output | Sprint Fit Units |
+|------|---------------|-----------------|-----------------|
+| Human-only | `Expected: ~4 hrs (5 pts)` | Prominent | Points |
+| Hybrid | `Expected: ~4 hrs \| 5 pts (sizing only)` | Labeled | Hours |
+| Agent-first | `Expected: ~70 min (~22 min review)` | Only if requested | Review hours |
+
 ## Single Task Output
 
 ```

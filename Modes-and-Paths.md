@@ -1,11 +1,12 @@
 The skill uses progressive disclosure — it asks only what it needs.
 
-## Two Speed Modes
+## Three Speed Modes
 
 | Mode | Questions | Best For |
 |------|-----------|----------|
+| **Instant** | 0 — infers everything from task description | Quick sizing, "how big is this?", triage |
 | **Quick** | 4 questions + sensible defaults | Fast sizing, backlog grooming, rough estimates |
-| **Detailed** | 13 questions, full control | Sprint commitments, external deadlines, high-stakes estimates |
+| **Detailed** | 13 questions, full control | Sprint commitments, external deadlines, high-stakes |
 
 ## Two Scope Modes
 
@@ -14,14 +15,16 @@ The skill uses progressive disclosure — it asks only what it needs.
 | **Single** | One task description | Full breakdown for one task |
 | **Batch** | List of tasks (any format) | Summary table + rollup + per-task details |
 
-## Four Paths
+## Six Paths
 
-Combining speed and scope gives four paths:
+Combining speed and scope gives six paths:
 
 ```
-Quick + Single    →  Fastest. ~4 questions, immediate output.
-Quick + Batch     →  Paste a list, get a summary table.
-Detailed + Single →  Full questionnaire, rich output with all adjustments.
+Instant + Single  →  Zero questions. Infer, estimate, output.
+Instant + Batch   →  Paste a list, get a table. No questions.
+Quick + Single    →  ~4 questions, immediate output.
+Quick + Batch     →  Paste a list, confirm inferences, get a table.
+Detailed + Single →  Full questionnaire, rich output.
 Detailed + Batch  →  Full questionnaire for shared defaults, per-task overrides.
 ```
 
@@ -49,6 +52,11 @@ Everything else uses defaults: risk=1.3, integration=15%, review=standard, confi
 ## Choosing a Mode
 
 The first question is always: **"Quick estimate or detailed walkthrough?"**
+
+Use **Instant** when:
+- You just need a rough number fast
+- You're triaging a backlog and need sizes
+- The task description is clear enough to infer type and complexity
 
 Use **Quick** when:
 - You need a rough size for planning

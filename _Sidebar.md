@@ -3,6 +3,7 @@
 - [[Installation]]
 - [[Quick Start]]
 - [[Modes and Paths]]
+- [[Cooperation Modes]]
 
 **Core Concepts**
 - [[How It Works]]
@@ -11,6 +12,7 @@
 - [[Confidence Levels]]
 - [[Cone of Uncertainty]]
 - [[PERT Statistics]]
+- [[Small Council]]
 
 **Reference**
 - [[Formulas]]
@@ -23,6 +25,7 @@
 - [[PRED 25]]
 - [[Reference Stories]]
 - [[Anti-Patterns]]
+- [[Sprint Velocity]]
 
 **Contributors**
 - [[Evals]]

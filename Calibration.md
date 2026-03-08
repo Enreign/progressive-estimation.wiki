@@ -52,4 +52,13 @@ After 10+ data points:
 See [[PRED 25]] for the full accuracy metric.
 See [[Reference Stories]] for calibration anchors.
 
+## Sprint Velocity
+
+The calibration system includes mode-aware sprint velocity tracking. See [[Sprint Velocity]] for the full guide on:
+- Logging sprint data per cooperation mode
+- Capacity planning formulas
+- Sprint fit checks
+- Divergence detection for hybrid teams
+- Velocity trend analysis
+
 Full details in [calibration.md](https://github.com/Enreign/progressive-estimation/blob/main/references/calibration.md).
