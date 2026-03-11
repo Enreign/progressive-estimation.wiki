@@ -9,7 +9,7 @@ Every question feeds a specific formula variable. The skill asks only what's nee
 | 3 | How many humans and agents? | num_humans, num_agents | 1, 1 |
 | 4 | Automation maturity? | minutes_per_round | partial |
 
-## Detailed Path (13 Questions)
+## Detailed Path (14 Questions)
 
 All quick-path questions, plus:
 
@@ -24,6 +24,7 @@ All quick-path questions, plus:
 | 11 | Definition phase? | spread_multiplier | ready (1.0×) |
 | 12 | Organization context? | org_overhead | solo-startup (1.0×) |
 | 13 | Dependencies? | sequencing | none |
+| 14 | Model & cost? | model_tier, show_cost | standard, false |
 
 ## Risk Factor Derivation (Detailed)
 

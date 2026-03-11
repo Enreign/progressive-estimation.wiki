@@ -23,7 +23,7 @@ Output format adapts to the detected [[Cooperation Modes|mode]]:
 ## Single Task Output
 
 ```
-Expected: ~4 hrs | Committed (80%): ~5.5 hrs | 10-26 agent rounds + 3 hrs human | Risk: medium | Size: M
+Expected: ~4 hrs | Committed (80%): ~5.5 hrs | 10-26 agent rounds (~180k tokens) + 3 hrs human | Risk: medium | Size: M
 
 PERT Expected: 4.2 hrs (most likely outcome)
 Standard Deviation: ±0.8 hrs

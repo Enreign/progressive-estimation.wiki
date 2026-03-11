@@ -39,6 +39,11 @@ Every estimate follows this pipeline:
 12. Total × Confidence Multiplier = Committed Estimate
 
 13. Multi-agent/multi-human adjustments (if applicable)
+
+14-15. Token & Cost Estimation
+      Rounds × tokens-per-round × num_agents = total tokens
+      Split into input/output by complexity ratio
+      Optional cost at model tier pricing
 ```
 
 ## What "Agent Rounds" Means

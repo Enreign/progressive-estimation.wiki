@@ -17,6 +17,8 @@ The complete formula reference. See [formulas.md](https://github.com/Enreign/pro
 | confidence_level | 50/80/90 | 80 | — |
 | definition_phase | concept/requirements/design/ready | ready | — |
 | org_size | solo-startup/growth/enterprise | solo-startup | — |
+| model_tier | economy/standard/premium | standard | — |
+| show_cost | boolean | false | — |
 
 ## Lookup Tables
 
@@ -89,6 +91,32 @@ Usage depends on [[Cooperation Modes|cooperation mode]]:
 - **Hybrid**: Points for sizing only; hours for velocity and planning
 - **Agent-first**: Points optional; plan by human review hours
 
+### Tokens Per Round (thousands)
+
+```
+                    S       M       L       XL
+exploratory:        8k      15k     25k     40k
+partial:            6k      12k     20k     35k
+mostly-automated:   5k      10k     18k     30k
+```
+
+### Output Token Ratio
+
+```
+S: 0.25    M: 0.28    L: 0.30    XL: 0.35
+```
+
+### Model Tier Pricing (per 1M tokens, USD)
+
+```
+                Input       Output
+economy:        $0.50       $2.50
+standard:       $2.50       $12.00
+premium:        $5.00       $25.00
+```
+
+See [[Token Estimation]] for the full Step 15 formula and per-model pricing table.
+
 ## Output JSON Schema
 
 ```json
@@ -115,8 +143,17 @@ Usage depends on [[Cooperation Modes|cooperation mode]]:
   "risk_level": "low | medium | high",
   "risk_notes": "string",
   "warnings": ["string"],
-  "team": { "humans": 0, "agents": 0 }
+  "team": { "humans": 0, "agents": 0 },
+  "token_estimate": {
+    "total_tokens": { "min": 0, "max": 0 },
+    "input_tokens": { "min": 0, "max": 0 },
+    "output_tokens": { "min": 0, "max": 0 },
+    "pert_expected_tokens": 0,
+    "model_tier": "economy | standard | premium",
+    "cost_usd": { "min": 0.0, "max": 0.0 },
+    "pert_expected_cost_usd": 0.0
+  }
 }
 ```
 
-For the full formula steps (14 steps), see the [canonical formulas.md](https://github.com/Enreign/progressive-estimation/blob/main/references/formulas.md).
+For the full formula steps (15 steps), see the [canonical formulas.md](https://github.com/Enreign/progressive-estimation/blob/main/references/formulas.md).

@@ -24,7 +24,8 @@
 ### Reference
 - [[Formulas]] — Complete arithmetic, lookup tables, and JSON schema
 - [[Questionnaire]] — All intake questions and what they feed
-- [[Tracker Integration]] — Linear, JIRA, ClickUp, GitHub Issues, Monday, GitLab
+- [[Token Estimation]] — Token consumption and API cost estimation
+- [[Tracker Integration]] — Linear, JIRA, ClickUp, GitHub Issues, Monday, GitLab, Asana, Azure DevOps, Zenhub, Shortcut
 - [[Output Format]] — Summary-first ordering, batch tables, warnings
 
 ### Improving Accuracy

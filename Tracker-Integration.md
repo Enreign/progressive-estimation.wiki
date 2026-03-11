@@ -1,4 +1,4 @@
-Estimates output in formats ready for 6 issue trackers, in two modes.
+Estimates output in formats ready for 10 issue trackers, in two modes.
 
 ## Output Modes
 
@@ -33,6 +33,26 @@ Estimates output in formats ready for 6 issue trackers, in two modes.
 - **Native:** Weight field (integer hours), `/estimate` quick action, Scoped labels (`size::M`, `risk::medium`), Child issues
 - **Embedded:** Markdown table in Description
 
+### Asana
+- **Native:** Custom fields (Dropdown for Size/Risk, Number for hours/rounds/tokens), Subtasks native
+- **Embedded:** Markdown in Description
+- **Quirks:** Custom fields are project-scoped; time tracking is paid
+
+### Azure DevOps
+- **Native:** Tags (`Size:M`, `Risk:medium`), Original Estimate (hours), Story Points, Custom fields via Process customization
+- **Embedded:** HTML table in Description (ADO uses HTML, not markdown)
+- **Quirks:** Work item types matter (User Story vs Task); custom fields require Process customization
+
+### Zenhub
+- **Native:** GitHub labels (`size/M`, `risk/medium`), Zenhub Estimate (points), Task lists in body
+- **Embedded:** Markdown in GitHub Issue body (recommended)
+- **Quirks:** Layers on top of GitHub Issues; Estimate field is points-only; Epics are cross-repo
+
+### Shortcut
+- **Native:** Labels (`size:M`, `risk:medium`), Custom fields (Number), native Estimate (points)
+- **Embedded:** Markdown in Description
+- **Quirks:** Custom fields require Team plan+; Stories have Tasks (checklist items)
+
 ## Embedded Format Example
 
 This works in every tracker:
@@ -50,6 +70,8 @@ This works in every tracker:
 | Human Fix/QA | 8-30 min |
 | **Expected (PERT)** | **~4 hrs** |
 | **Committed (80%)** | **~5.5 hrs** |
+| Token Estimate | ~180k tokens |
+| Model Tier | standard |
 | Risk | medium |
 | Team | 1 human, 1 agent |
 ```
