@@ -1,4 +1,4 @@
-Token estimation (Step 15) computes per-task token consumption and optional API cost. Added in v0.4.0.
+Token estimation (Step 15) computes per-task token consumption and optional API cost. Added in v0.4.0, calibrated in v0.5.0 against Aider and Tokenomics benchmark data.
 
 ## How It Works
 
@@ -24,8 +24,10 @@ mostly-automated:   5k      10k     18k     30k
 ### Output Token Ratio
 
 ```
-S: 0.25    M: 0.28    L: 0.30    XL: 0.35
+S: 0.30    M: 0.30    L: 0.30    XL: 0.35
 ```
+
+> **v0.5.0 change:** S raised from 0.25 to 0.30, M raised from 0.28 to 0.30. Validated against [Aider leaderboard](https://github.com/Aider-AI/aider) data (n=23 models, median output ratio 0.31 excluding reasoning tokens).
 
 ## Formula
 

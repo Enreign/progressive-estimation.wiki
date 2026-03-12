@@ -44,16 +44,16 @@ testing: 1.3   infrastructure: 1.5   data-migration: 2.0
 ### Agent Effectiveness
 
 ```
-S: 0.9    M: 0.7    L: 0.5    XL: 0.3
+S: 0.9    M: 0.5    L: 0.35    XL: 0.3
 ```
 
 ### Review Minutes (by depth × complexity)
 
 ```
          S     M     L     XL
-light:   15    30    60    120
-standard:30    60    120   240
-deep:    60    120   240   480
+light:   10    15    30    60
+standard:20    30    60    120
+deep:    40    60    120   240
 ```
 
 ### Planning Minutes
@@ -62,10 +62,13 @@ deep:    60    120   240   480
 S: 15-30    M: 30-60    L: 60-180    XL: 120-480
 ```
 
-### Confidence Multiplier
+### Confidence Multiplier (size-dependent)
 
 ```
-50%: 1.0    80%: 1.4    90%: 1.8
+        S      M      L      XL
+50%:   1.0    1.0    1.0    0.75
+80%:   1.8    1.4    1.4    1.5
+90%:   2.9    2.1    2.0    2.2
 ```
 
 ### Cone of Uncertainty Spread
@@ -103,7 +106,7 @@ mostly-automated:   5k      10k     18k     30k
 ### Output Token Ratio
 
 ```
-S: 0.25    M: 0.28    L: 0.30    XL: 0.35
+S: 0.30    M: 0.30    L: 0.30    XL: 0.35
 ```
 
 ### Model Tier Pricing (per 1M tokens, USD)

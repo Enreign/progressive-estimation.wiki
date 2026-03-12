@@ -9,25 +9,35 @@ Every estimate produces two numbers:
 | **Audience** | Internal planning | External stakeholders, deadlines |
 | **Based on** | PERT weighted average | Expected × confidence multiplier |
 
-## Multipliers
+## Size-Dependent Multipliers
 
-Based on [James Shore's risk management framework](http://www.jamesshore.com/v2/blog/2008/use-risk-management-to-make-solid-commitments):
+Derived from 84k estimate-actual pairs ([CESAW, SiP, Renzo, Project-22](https://github.com/Derek-Jones/Software-estimation-datasets)) with bootstrap 95% confidence intervals. Small tasks need larger buffers because their actual/estimate ratio has the widest spread.
 
-| Confidence Level | Multiplier | When to Use |
-|-----------------|-----------|-------------|
-| **50%** | 1.0× | Stretch goal. Equal chance of over/under. Internal planning only. |
-| **80%** | 1.4× | Likely delivery. Reasonable buffer. **Default for quick path.** |
-| **90%** | 1.8× | Safe commitment. External deadlines, client promises, launch dates. |
+| Confidence Level | S | M | L | XL | When to Use |
+|-----------------|---|---|---|----|----|
+| **50%** | 1.0× | 1.0× | 1.0× | 0.75× | Stretch goal. Internal planning only. |
+| **80%** | 1.8× | 1.4× | 1.4× | 1.5× | Likely delivery. **Default for quick path.** |
+| **90%** | 2.9× | 2.1× | 2.0× | 2.2× | Safe commitment. External deadlines. |
+
+> **v0.5.0 change:** Multipliers are now size-dependent. Previously they were flat (1.0×/1.4×/1.8×) across all sizes. The old 90% multiplier (1.8×) only captured 80-88% of tasks — not 90%. See [deep validation findings](https://github.com/Enreign/progressive-estimation/blob/main/docs/deep-validation-findings.md).
 
 ## Example
 
-For a task with Expected = 4 hours:
+For an M task with Expected = 4 hours:
 
 | Level | Committed | Interpretation |
 |-------|-----------|---------------|
 | 50% | 4.0 hrs | "We think it'll take about 4 hours" |
 | 80% | 5.6 hrs | "We're fairly confident it'll be done within 5.5 hours" |
-| 90% | 7.2 hrs | "We're very confident it'll be done within 7 hours" |
+| 90% | 8.4 hrs | "We're very confident it'll be done within 8.5 hours" |
+
+For an S task with Expected = 1 hour:
+
+| Level | Committed | Interpretation |
+|-------|-----------|---------------|
+| 50% | 1.0 hrs | "We think it'll take about 1 hour" |
+| 80% | 1.8 hrs | "We're fairly confident it'll be done within 2 hours" |
+| 90% | 2.9 hrs | "We're very confident it'll be done within 3 hours" |
 
 ## How to Choose
 
@@ -51,7 +61,7 @@ For a task with Expected = 4 hours:
 
 The skill asks: *"What confidence level do you need for this commitment?"*
 
-The answer directly sets the multiplier applied to the expected estimate.
+The answer directly sets the multiplier applied to the expected estimate, using the size-dependent lookup table.
 
 ## Why Not 100%?
 

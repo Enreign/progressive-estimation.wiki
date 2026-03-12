@@ -1,6 +1,6 @@
 ## The Core Insight
 
-AI coding agents are not equally effective across all task sizes. Based on [METR time horizon research](https://metr.org/time-horizons/) (R²=0.83, ~230 tasks):
+AI coding agents are not equally effective across all task sizes. Based on [METR time horizon research](https://metr.org/time-horizons/) (24k runs, 228 tasks, Jan 2025–Feb 2026):
 
 - Agents achieve **~100% success** on tasks taking humans <4 minutes
 - Success drops to **<10%** on tasks taking humans >4 hours
@@ -8,7 +8,7 @@ AI coding agents are not equally effective across all task sizes. Based on [METR
 
 ## Effectiveness vs. Autonomous Completion
 
-Our effectiveness values measure **work acceleration** — how much the agent speeds up the overall task — not **autonomous completion rate**. METR's autonomous success rates are lower (M≈0.4-0.6, L≈0.1-0.3, XL≈0.02-0.10 for frontier models as of early 2026), but agents that fail to complete autonomously still produce useful partial output. Our values reflect this partial-credit reality.
+Our effectiveness values measure **work acceleration** — how much the agent speeds up the overall task — not **autonomous completion rate**. METR's autonomous success rates (from 24k runs) are lower: S≈0.83, M≈0.25, L≈0.15, XL≈0.22 for frontier models. Agents that fail to complete autonomously still produce useful partial output (scaffolding, research, partial implementation). Our values sit between METR's autonomous rates and 1.0, reflecting this partial-credit reality.
 
 This is supported by [PairCoder's data](https://paircoder.ai/blog/estimation-reality/) (400+ tasks): agent execution time is 5-15 minutes regardless of task size, but human review/correction scales with complexity. The agent always contributes — the question is how much human intervention is needed.
 
@@ -17,8 +17,8 @@ This is supported by [PairCoder's data](https://paircoder.ai/blog/estimation-rea
 | Complexity | Agent Effectiveness | What This Means |
 |------------|-------------------|-----------------|
 | **S** | 90% | Agent handles most of the work. Minimal human correction needed. |
-| **M** | 70% | Agent does the heavy lifting. Moderate human intervention for edge cases. |
-| **L** | 50% | Agent and human split the work. Significant steering and course correction. |
+| **M** | 50% | Agent and human split the work. Significant human intervention for edge cases. |
+| **L** | 35% | Mostly human-driven. Agent assists with subtasks, human steers direction. |
 | **XL** | 30% | Human-driven with agent assist. Agent handles subtasks, human drives architecture. |
 
 ## How It Affects Estimates
@@ -31,8 +31,8 @@ adjusted_fix_ratio = base_fix_ratio + (1 - agent_effectiveness) × 0.3
 
 Examples:
 - **S task** (0.9 effectiveness): `0.20 + (1 - 0.9) × 0.3 = 0.23` → 23% fix rate
-- **M task** (0.7 effectiveness): `0.20 + (1 - 0.7) × 0.3 = 0.29` → 29% fix rate
-- **L task** (0.5 effectiveness): `0.20 + (1 - 0.5) × 0.3 = 0.35` → 35% fix rate
+- **M task** (0.5 effectiveness): `0.20 + (1 - 0.5) × 0.3 = 0.35` → 35% fix rate
+- **L task** (0.35 effectiveness): `0.20 + (1 - 0.35) × 0.3 = 0.395` → 40% fix rate
 - **XL task** (0.3 effectiveness): `0.20 + (1 - 0.3) × 0.3 = 0.41` → 41% fix rate
 
 This means larger tasks automatically allocate more human time, which matches real-world experience.

@@ -2,15 +2,16 @@ The estimation model is informed by academic research and industry studies.
 
 ## Agent Effectiveness
 
-### METR — Time Horizon Analysis (March 2025, updated Jan 2026)
-- ~230 tasks, logistic fit with R²=0.83
+### METR — Time Horizon Analysis (March 2025, continuously updated)
+- 24,008 runs across 228 tasks, Jan 2025–Feb 2026
 - Agents achieve ~100% success on tasks taking humans <4 minutes
 - Success drops to <10% on tasks taking humans >4 hours
+- Autonomous completion by size band: S=0.83, M=0.25, L=0.15, XL=0.22 (frontier models)
 - 50% success time horizon for frontier models (early 2026): Claude Opus 4.6 ~14.5 hrs, Claude Opus 4.5 ~4h49m, GPT-5 ~2h17m
 - Agent capability "time horizon" doubles every ~7 months (accelerated to ~4 months in 2024-2025)
 - [Source](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/) | [TH 1.1 Update](https://metr.org/blog/2026-1-29-time-horizon-1-1/) | [Paper](https://arxiv.org/abs/2503.14499)
 
-**How we use it:** Agent effectiveness decay table (S=0.9, M=0.7, L=0.5, XL=0.3). These measure *work acceleration*, not autonomous completion — see [[Agent Effectiveness]] for the distinction.
+**How we use it:** Agent effectiveness decay table (S=0.9, M=0.5, L=0.35, XL=0.3). These measure *work acceleration*, not autonomous completion — see [[Agent Effectiveness]] for the distinction. Values calibrated in v0.5.0 using METR autonomous rates as lower bound with partial-credit adjustment.
 
 **Model vintage:** Capabilities double ~every 7 months. Our values reflect early-2026 frontier models and should be re-calibrated with newer models.
 
@@ -109,21 +110,33 @@ The estimation model is informed by academic research and industry studies.
 
 ## Estimation Methods
 
-### PERT Three-Point Estimation
+### PERT Three-Point Estimation (Log-Normal)
 - Weighted average: `(O + 4M + P) / 6`
 - Standard deviation: `(P - O) / 6`
 - Produces confidence intervals at 68%, 95%, 99.7%
 - [Wikipedia](https://en.wikipedia.org/wiki/Three-point_estimation)
 
-**How we use it:** Every estimate produces a PERT expected value and SD.
+**How we use it:** Every estimate produces a PERT expected value and SD. As of v0.5.0, we use the geometric mean as the most-likely value (log-normal weighting) instead of the arithmetic midpoint (beta assumption). KS goodness-of-fit tests on 84k tasks showed log-normal fits better in all 4 size bands. See [[PERT Statistics]].
 
 ### James Shore — Risk Management for Commitments (2008)
-- Risk multipliers by confidence level: 50% = 1.0×, 90% = 1.8× (rigorous process)
+- Risk multipliers by confidence level
 - Separate "expected" from "committed" estimates
 - Three-tier stakeholder communication (commitment / stretch / low priority)
 - [Source](http://www.jamesshore.com/v2/blog/2008/use-risk-management-to-make-solid-commitments)
 
-**How we use it:** Confidence level multipliers (50/80/90%) for committed estimates.
+**How we use it:** Inspired the confidence level approach. As of v0.5.0, multipliers are size-dependent (derived from 84k estimate-actual pairs) rather than Shore's original flat values. See [[Confidence Levels]].
+
+### Derek Jones — Software Estimation Datasets
+- 86k+ tasks across 4 datasets: CESAW (61k), SiP (12k), Project-22 (616 stories + 1441 reviews), Renzo (10k)
+- [Source](https://github.com/Derek-Jones/Software-estimation-datasets)
+
+**How we use it:** Primary data source for v0.5.0 deep validation. Used to derive size-dependent confidence multipliers, validate PERT distribution assumption, calibrate review times, estimate human fix ratio, and reverse-engineer implied base rounds.
+
+### Aider Leaderboard
+- ~50 models with cost, tokens, and pass rates on coding benchmarks
+- [Source](https://github.com/Aider-AI/aider)
+
+**How we use it:** Validated output token ratio (median 0.31 excluding reasoning tokens) and cost model (economy/premium tiers well-calibrated, standard tier over-estimates for simple cases).
 
 ## Calibration
 

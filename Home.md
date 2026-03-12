@@ -34,6 +34,7 @@
 - [[Reference Stories]] — Anchoring estimates with real examples
 - [[Anti-Patterns]] — Common estimation mistakes and how to avoid them
 - [[Sprint Velocity]] — Mode-aware velocity tracking
+- [[Deep Validation]] — 110k data points, 11 analyses, Parameter Audit Card
 
 ### For Contributors
 - [[Evals]] — Testing the skill with the Claude Skills 2.0 framework

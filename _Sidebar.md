@@ -27,6 +27,7 @@
 - [[Reference Stories]]
 - [[Anti-Patterns]]
 - [[Sprint Velocity]]
+- [[Deep Validation]]
 
 **Contributors**
 - [[Evals]]
